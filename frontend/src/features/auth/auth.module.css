@@ -1,0 +1,105 @@
+.pagina {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 16px;
+    background: var(--cor-fundo-suave);
+}
+
+.cartao {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px;
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+
+.cabecalho {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.marca {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    color: var(--cor-primaria-escura);
+    background: rgba(47, 158, 65, 0.1);
+    border-radius: var(--raio);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cabecalho h1 {
+    margin: 0 0 8px;
+    color: var(--cor-texto);
+    font-size: 26px;
+    line-height: 1.3;
+}
+
+.cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-suave);
+    font-size: 14px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.botao {
+    width: 100%;
+    margin-top: 8px;
+    min-height: 44px;
+}
+
+.erro {
+    padding: 12px;
+    color: var(--cor-perigo);
+    background: rgba(198, 40, 40, 0.06);
+    border: 1px solid rgba(198, 40, 40, 0.25);
+    border-radius: var(--raio);
+    font-size: 14px;
+}
+
+.erro p {
+    margin: 0 0 8px;
+}
+
+.rodape {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    text-align: center;
+    font-size: 14px;
+}
+
+.rodape a {
+    color: var(--cor-primaria-escura);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rodape a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .pagina {
+        padding: 16px;
+    }
+
+    .cartao {
+        padding: 24px 20px;
+    }
+
+    .cabecalho h1 {
+        font-size: 23px;
+    }
+}
