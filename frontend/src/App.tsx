@@ -6,8 +6,19 @@ import {
     Route,
     Routes,
 } from 'react-router-dom';
+
 import { store } from './app/store';
 
+import {
+    RotaProtegida,
+} from './app/RotaProtegida';
+
+import {
+    RotaVendas,
+    RotaDoacoes,
+} from './app/RotasBusca';
+
+// Autenticação — Ragalzzi
 import {
     LoginPagina,
 } from './features/auth/LoginPagina';
@@ -16,6 +27,7 @@ import {
     CadastroPagina,
 } from './features/auth/CadastroPagina';
 
+// Perfil — Anderson
 import {
     MeuPerfilPagina,
 } from './features/perfil/paginas/MeuPerfilPagina';
@@ -28,18 +40,22 @@ import {
     PerfilPublicoPagina,
 } from './features/perfil/paginas/PerfilPublicoPagina';
 
+// Anúncios — Samuel
+import {
+    CriarAnuncioPage,
+    EditarAnuncioPage,
+    DetalheAnuncioPage,
+} from './features/anuncios/paginas';
+
+import './features/anuncios/anuncios.css';
+
 export default function App() {
     return (
         <Provider store={store}>
             <BrowserRouter>
                 <Routes>
-                    <Route
-                        path="/"
-                        element={
-                            <Navigate to="/login" replace />
-                        }
-                    />
 
+                    {/* Rotas públicas */}
                     <Route
                         path="/login"
                         element={<LoginPagina />}
@@ -50,30 +66,72 @@ export default function App() {
                         element={<CadastroPagina />}
                     />
 
-                    <Route
-                        path="/vendas"
-                        element={<MeuPerfilPagina />}
-                    />
+                    {/* Rotas protegidas */}
+                    <Route element={<RotaProtegida />}>
 
-                    <Route
-                        path="/perfil"
-                        element={<MeuPerfilPagina />}
-                    />
+                        <Route
+                            path="/"
+                            element={
+                                <Navigate
+                                    to="/vendas"
+                                    replace
+                                />
+                            }
+                        />
 
-                    <Route
-                        path="/perfil/editar"
-                        element={<EditarPerfilPagina />}
-                    />
+                        {/* Busca e listagem */}
+                        <Route
+                            path="/vendas"
+                            element={<RotaVendas />}
+                        />
 
-                    <Route
-                        path="/usuarios/:id"
-                        element={<PerfilPublicoPagina />}
-                    />
+                        <Route
+                            path="/doacoes"
+                            element={<RotaDoacoes />}
+                        />
 
-                    <Route
-                        path="*"
-                        element={<p>Página não encontrada.</p>}
-                    />
+                        {/* Anúncios */}
+                        <Route
+                            path="/anuncios/novo"
+                            element={<CriarAnuncioPage />}
+                        />
+
+                        <Route
+                            path="/anuncios/:id"
+                            element={<DetalheAnuncioPage />}
+                        />
+
+                        <Route
+                            path="/anuncios/:id/editar"
+                            element={<EditarAnuncioPage />}
+                        />
+
+                        {/* Perfil */}
+                        <Route
+                            path="/perfil"
+                            element={<MeuPerfilPagina />}
+                        />
+
+                        <Route
+                            path="/perfil/editar"
+                            element={<EditarPerfilPagina />}
+                        />
+
+                        <Route
+                            path="/usuarios/:id"
+                            element={<PerfilPublicoPagina />}
+                        />
+
+                        {/* Página 404 provisória */}
+                        <Route
+                            path="*"
+                            element={
+                                <p>Página não encontrada.</p>
+                            }
+                        />
+
+                    </Route>
+
                 </Routes>
             </BrowserRouter>
         </Provider>
