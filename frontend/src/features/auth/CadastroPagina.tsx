@@ -26,7 +26,15 @@ import { limparErroAuth } from './authSlice';
 
 import estilos from './auth.module.css';
 
-export function CadastroPagina() {
+interface CadastroPaginaProps {
+    carregarCursos?: (
+        signal?: AbortSignal,
+    ) => Promise<Curso[]>;
+}
+
+export function CadastroPagina({    
+    carregarCursos = buscarCursos,
+}: CadastroPaginaProps) {
     const dispatch = useAppDispatch();
     const navegar = useNavigate();
 
@@ -65,7 +73,7 @@ export function CadastroPagina() {
         setCarregandoCursos(true);
         setErroCursos(null);
 
-        buscarCursos(controller.signal)
+        carregarCursos(controller.signal)
             .then((dados) => {
                 if (!controller.signal.aborted) {
                     setCursos(dados);
@@ -85,7 +93,7 @@ export function CadastroPagina() {
             });
 
         return () => controller.abort();
-    }, [tentativa]);
+    }, [tentativa, carregarCursos]);
 
     function validar(): boolean {
         const erros: Record<string, string> = {};
