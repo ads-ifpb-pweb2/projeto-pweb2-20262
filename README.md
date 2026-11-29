@@ -85,3 +85,112 @@ docker run --rm -v "$PWD":/build -v marketplace-m2:/root/.m2 \
   -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal \
   -w /build maven:3.9-eclipse-temurin-25 mvn -B test
 ```
+
+## Frontend — Marketplace IFPB
+
+Aplicação web destinada à venda e doação de produtos de
+tecnologia entre estudantes do IFPB.
+
+### Tecnologias utilizadas
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Redux Toolkit e Thunks
+- CSS Modules
+- Storybook
+- Vitest
+
+### Como executar o frontend
+
+Pré-requisitos:
+
+- Node.js
+- npm
+- Backend em execução na porta 8080
+
+Na raiz do repositório, execute:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Acesse: http://localhost:5173
+
+### Configuração da API
+
+Por padrão, o frontend utiliza:
+
+http://localhost:8080
+
+Caso seja necessário utilizar outro endereço, crie um
+arquivo `.env.local` dentro de `frontend` com:
+
+```env
+VITE_API_URL=http://localhost:8080
+```
+
+### Storybook
+
+Para visualizar a documentação dos componentes:
+
+```bash
+cd frontend
+npm run storybook
+```
+
+Acesse: http://localhost:6006
+
+Para gerar a versão estática:
+
+```bash
+npm run build-storybook
+```
+
+### Testes e qualidade de código
+
+Execute os comandos dentro da pasta `frontend`:
+
+```bash
+npx tsc -b
+npx vitest run --project unit
+npm run lint
+```
+
+### Build de produção
+
+```bash
+npm run build
+npm run preview
+```
+
+Acesse: http://localhost:4173
+
+### Organização do frontend
+
+- `src/api`: cliente HTTP centralizado.
+- `src/app`: store Redux, hooks e rotas protegidas.
+- `src/components/ui`: componentes compartilhados.
+- `src/components/layout`: navegação e layout.
+- `src/features/auth`: autenticação e cadastro.
+- `src/features/perfil`: perfil dos estudantes.
+- `src/features/anuncios`: criação e edição de anúncios.
+- `src/features/busca`: busca, filtros e detalhes.
+- `src/pages`: páginas gerais da aplicação.
+
+### Funcionalidades da etapa 1
+
+- Cadastro com e-mail institucional.
+- Login e logout.
+- Restauração da sessão.
+- Rotas protegidas.
+- Perfil próprio e perfil de outros estudantes.
+- Criação e edição de anúncios.
+- Upload e galeria de fotografias.
+- Alteração de estado dos anúncios.
+- Busca de vendas e doações.
+- Filtros, ordenação e paginação.
+- Documentação dos componentes no Storybook.
