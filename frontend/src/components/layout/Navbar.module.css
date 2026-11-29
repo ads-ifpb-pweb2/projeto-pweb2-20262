@@ -1,0 +1,176 @@
+.cabecalho {
+    width: 100%;
+    background: var(--cor-primaria-escura);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.container {
+    max-width: 1440px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.marca strong {
+    display: block;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.logo {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: var(--cor-primaria-escura);
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.subtitulo {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.link,
+.linkAtivo {
+    padding: 9px 12px;
+    border-radius: var(--raio);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.link:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.linkAtivo {
+    background: rgba(255, 255, 255, 0.22);
+    font-weight: 700;
+}
+
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.novoAnuncio {
+    padding: 10px 14px;
+    background: #ffffff;
+    color: var(--cor-primaria-escura);
+    border-radius: var(--raio);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.novoAnuncio:hover {
+    background: #e8f5e9;
+}
+
+.usuario {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sair {
+    white-space: nowrap;
+}
+
+.marca:focus-visible,
+.link:focus-visible,
+.linkAtivo:focus-visible,
+.novoAnuncio:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+    .container {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .navegacao {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    .marca {
+        width: 100%;
+    }
+
+    .acoes {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .usuario {
+        max-width: 100%;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .navegacao {
+        justify-content: space-between;
+        gap: 4px;
+    }
+
+    .link,
+    .linkAtivo {
+        flex: 1;
+        text-align: center;
+        font-size: 13px;
+        padding: 9px 6px;
+    }
+
+    .novoAnuncio {
+        font-size: 12px;
+    }
+}

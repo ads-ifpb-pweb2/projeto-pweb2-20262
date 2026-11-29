@@ -47,6 +47,9 @@ import {
     DetalheAnuncioPage,
 } from './features/anuncios/paginas';
 
+// Página não encontrada — Ragalzzi
+import { NotFound } from './pages/NotFound';
+
 import './features/anuncios/anuncios.css';
 
 export default function App() {
@@ -122,12 +125,10 @@ export default function App() {
                             element={<PerfilPublicoPagina />}
                         />
 
-                        {/* Página 404 provisória */}
+                        {/* Página 404 */}
                         <Route
                             path="*"
-                            element={
-                                <p>Página não encontrada.</p>
-                            }
+                            element={<NotFound />}
                         />
 
                     </Route>

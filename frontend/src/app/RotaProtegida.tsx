@@ -1,15 +1,19 @@
 import {
     Navigate,
-    Outlet,
 } from 'react-router-dom';
 
-import { useAppSelector } from './hooks';
+import {
+    useAppSelector,
+} from './hooks';
+
+import {
+    LayoutPrincipal,
+} from '../components/layout/LayoutPrincipal';
 
 export function RotaProtegida() {
     const { usuario, token, status } =
         useAppSelector((estado) => estado.auth);
 
-    // Aguarda a restauração da sessão.
     if (status === 'verificando') {
         return (
             <main
@@ -25,7 +29,6 @@ export function RotaProtegida() {
         );
     }
 
-    // Impede acesso sem autenticação.
     if (
         !usuario ||
         !token ||
@@ -39,6 +42,5 @@ export function RotaProtegida() {
         );
     }
 
-    // Permite acesso às rotas internas.
-    return <Outlet />;
+    return <LayoutPrincipal />;
 }
