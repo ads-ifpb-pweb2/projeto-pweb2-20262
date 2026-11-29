@@ -1,0 +1,90 @@
+.profile
+{
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--space-4);
+}
+
+.anuncios
+{
+    margin-bottom: var(--space-6);
+}
+
+.userImage
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar
+{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.nameIcon
+{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    font-size: 72px;
+    flex-shrink: 0;
+}
+
+.generalInfo
+{
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.text
+{
+    font-size: var(--font-size-xl);
+    color: var(--color-dark);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.link
+{
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-bold);
+    transition: color 0.15s ease;
+}
+
+.link:hover
+{
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+.input
+{
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-4);;
+    margin-left: var(--space-12);
+    margin-right: var(--space-12);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-dark);
+}
+
+.erroAviso
+{
+    color: red;
+}

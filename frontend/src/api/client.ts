@@ -1,3 +1,4 @@
+import { Form } from 'react-router-dom'
 import type { RespostaErroApi } from '../types'
 
 const BASE_URL = '/api'
@@ -53,10 +54,20 @@ async function request<T>(
     const token = getToken()
     if (token) headers.Authorization = `Bearer ${token}`
 
-    let body: BodyInit | undefined
+    let body: BodyInit | undefined | FormData
     if (options.json !== undefined) {
-        headers['Content-Type'] = 'application/json'
-        body = JSON.stringify(options.json)
+        if (options.json instanceof FormData)
+        {
+            body = options.json
+
+            console.log(body)
+        }
+
+        else
+        {
+            headers['Content-Type'] = 'application/json'
+            body = JSON.stringify(options.json)
+        }
     } else if (options.body !== undefined) {
         body = options.body
     }

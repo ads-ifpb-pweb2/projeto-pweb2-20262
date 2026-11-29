@@ -1,14 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { LuLogOut, LuMenu, LuX, LuPlus } from 'react-icons/lu'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import { logoutThunk } from '../../features/auth/authThunks'
 import styles from './Header.module.css'
+import { http } from '../../api/client'
+import type { UsuarioLogado } from '../../types'
 
 export function Header() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
-  const usuario = useAppSelector((state) => state.auth.usuario)
+  const loggedUser = useAppSelector((state) => state.auth.usuario)
+  const [usuario, setUsuario] = useState<UsuarioLogado>(loggedUser!);
+  useEffect(() => {
+      http.get<UsuarioLogado>('/usuarios/eu')
+      .then(setUsuario)
+  })
   const [menuAberto, setMenuAberto] = useState(false)
 
   function fecharMenu() {

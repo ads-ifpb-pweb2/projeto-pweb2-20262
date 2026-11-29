@@ -102,6 +102,12 @@ export interface CadastroPayload {
     telefone?: string
 }
 
+export interface UsuarioPayload {
+    nome: string,
+    cursoId: number,
+    telefone: string | null
+}
+
 export interface SessaoResposta {
     token: string
     expiraEm: string
@@ -147,6 +153,11 @@ export interface AlterarEstadoPayload {
 export interface OpcaoEstadoConservacao {
     valor: EstadoConservacao
     rotulo: string
+}
+
+export type AnuncioUser = {
+    id: number
+    anuncio: Modalidade
 }
 
 export type TamanhoPagina = 5 | 10 | 25 | 50

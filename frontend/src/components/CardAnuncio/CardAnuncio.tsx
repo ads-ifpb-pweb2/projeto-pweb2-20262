@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LuImage } from 'react-icons/lu'
-import type { AnuncioResumo } from '../../types'
+import type { AnuncioResumo, Perfil } from '../../types'
 import { formatarPreco } from '../../utils/formatters'
 import styles from './CardAnuncio.module.css'
+import { http } from '../../api/client'
 
 interface CardAnuncioProps {
     anuncio: AnuncioResumo
@@ -12,6 +13,13 @@ interface CardAnuncioProps {
 export function CardAnuncio({ anuncio }: CardAnuncioProps) {
     const isDoacao = anuncio.modalidade === 'doacao'
     const [imgError, setImgError] = useState(false)
+    const [perfil, setPerfil] = useState<Perfil>()
+
+    useEffect(() => {
+            http.get<Perfil>(`/usuarios/${anuncio.anunciante.id}`)
+            .then(setPerfil)
+            .catch((err) => console.error('Erro ao buscar perfil', err))
+    }, [])
 
     return (
         <Link to={`/anuncios/${anuncio.id}`} className={styles.card}>
@@ -41,12 +49,21 @@ export function CardAnuncio({ anuncio }: CardAnuncioProps) {
                 </span>
 
                 <div className={styles.footer}>
-                    <div className={styles.user}>
-                        <span className={styles.userAvatar}>
-                            {anuncio.anunciante.nome.charAt(0).toUpperCase()}
-                        </span>
-                        <span className={styles.userName}>{anuncio.anunciante.nome}</span>
-                    </div>
+                    <Link to={`/usuarios/${anuncio.anunciante.id}`} className={styles.user}>
+                        <div className={styles.user}>
+                            {perfil?.fotoUrl ? (
+                            <img
+                                src={perfil.fotoUrl}
+                                alt={perfil.nome}
+                                className={styles.userAvatar}
+                            />
+                            ) :
+                            (<span className={styles.userAvatar}>
+                                {anuncio.anunciante.nome.charAt(0).toUpperCase()}
+                            </span>)}
+                            <span className={styles.userName}>{anuncio.anunciante.nome}</span>
+                        </div>
+                    </Link>
                 </div>
             </div>
         </Link>
