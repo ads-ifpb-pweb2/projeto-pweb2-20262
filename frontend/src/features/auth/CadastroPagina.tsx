@@ -70,9 +70,6 @@ export function CadastroPagina({
     useEffect(() => {
         const controller = new AbortController();
 
-        setCarregandoCursos(true);
-        setErroCursos(null);
-
         carregarCursos(controller.signal)
             .then((dados) => {
                 if (!controller.signal.aborted) {
@@ -271,11 +268,13 @@ export function CadastroPagina({
                             <Botao
                                 type="button"
                                 variante="secundario"
-                                onClick={() =>
+                                onClick={() => {
+                                    setCarregandoCursos(true);
+                                    setErroCursos(null);
                                     setTentativa(
                                         (valor) => valor + 1,
-                                    )
-                                }
+                                    );
+                                }}
                             >
                                 Tentar novamente
                             </Botao>
