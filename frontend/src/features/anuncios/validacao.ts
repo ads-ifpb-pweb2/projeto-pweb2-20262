@@ -63,7 +63,7 @@ export function estadosPermitidos(m: Modalidade): EstadoAnuncio[] {
   return ESTADOS_POR_MODALIDADE[m];
 }
 
-export function rotuloEstado(e: EstadoAnuncio, m: Modalidade): string {
+export function rotuloEstado(e: EstadoAnuncio, _m: Modalidade): string {
   if (e === 'concluido') return 'Concluído';
   if (e === 'vendido') return 'Vendido';
   return { ativo: 'Ativo', pausado: 'Pausado', reservado: 'Reservado' }[e as 'ativo'];
