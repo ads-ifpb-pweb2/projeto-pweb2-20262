@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Avatar, Botao, CampoTexto, Seletor } from '../../../components/ui';
-import { useAppDispatch } from '../../../provisorio/hooks';
+import { useAppDispatch } from '../../../app/hooks';
 import type { Curso, Usuario } from '../../../tipos/api';
 import { salvarPerfil, trocarFotoPerfil } from '../perfilThunks';
 import { comoErroApi } from '../servicos/http';
