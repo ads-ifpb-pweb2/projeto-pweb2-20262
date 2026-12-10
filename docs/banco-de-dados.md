@@ -131,9 +131,9 @@ Faça o commit da migração: os colegas recebem o arquivo no pull, e a API de c
 
 Enquanto a equipe ainda está ajustando a carga e os dados do banco não importam, também dá para editar o `V2__carga.sql` e recriar o banco com `docker compose down -v` e `docker compose up --build`. Cada integrante precisa rodar o `down -v` depois do pull, e perde o que tinha cadastrado.
 
-## Atualizar o backend para uma nova etapa
+## Atualizar o backend para a etapa 2
 
-Cada etapa traz migrações novas do backend (`V3__...`, por exemplo) e não altera as anteriores. Depois de trazer a nova versão do backend para o repositório da equipe:
+A etapa 2 traz migrações novas do backend (`V3__...`, por exemplo) e não altera as anteriores. Depois de trazer a nova versão do backend para o repositório da equipe:
 
 ```bash
 docker compose up --build

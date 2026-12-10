@@ -1,29 +1,31 @@
-# Etapa 2 — Service Workers
+# Etapa 2 — Service Workers e Microfrontends
 
 Visão geral, perfis, rotas e regras gerais do projeto: [requisitos.md](requisitos.md).
 
-**Temas:** Service Workers (cache e notificações).
+**Temas:** Service Workers (cache) e microfrontends com Module Federation.
 
-Os requisitos da etapa 1 continuam valendo e devem seguir funcionando.
+Esta é a última etapa do projeto. Os requisitos da etapa 1 continuam valendo e devem seguir funcionando.
 
 ## O que entregar
 
 - RF05 Lista de interesse e RF06 Administração.
 - RF02.4: em `/perfil`, o anúncio removido pelo administrador continua visível só para o dono, marcado como "Removido pelo administrador" e com o motivo.
-- Service worker com cache e Push Notification (detalhes abaixo).
-- No mínimo 10 testes unitários e 5 testes end-to-end (e2e).
+- RF07 Mais desejados: nova seção do painel de administração, construída como microfrontend com Module Federation.
+- Service worker com cache da casca da aplicação (detalhes abaixo).
+- No mínimo 10 testes unitários e 5 testes end-to-end (e2e), incluindo testes do microfrontend.
 
 ## Stack e requisitos técnicos
 
 Tudo o que a [etapa 1](etapa-1.md) exige continua valendo. Esta etapa acrescenta:
 
-- **Service worker:** cache da casca da aplicação e Push Notification, conforme a seção abaixo.
-- **Testes automatizados:** no mínimo 10 testes unitários e 5 testes end-to-end (e2e).
+- **Service worker:** cache da casca da aplicação, conforme a seção abaixo.
+- **Module Federation:** a seção Mais desejados (RF07) é um microfrontend separado, carregado pela aplicação principal.
+- **Testes automatizados:** no mínimo 10 testes unitários e 5 testes end-to-end (e2e), somando a aplicação principal e o microfrontend.
 
 ## Service worker
 
-1. O service worker guarda em cache só a casca da aplicação (HTML, CSS, JavaScript e ícones). Sem conexão, a aplicação abre e mostra uma tela de "sem conexão"; dados da API não ficam em cache.
-2. O frontend pede ao estudante a permissão de notificação, registra o service worker e envia a inscrição de push para a API. Essa inscrição é usada pelo RF05.3 e pelo RF06.7, e depois pelo chat na etapa 3.
+1. O frontend registra um service worker que guarda em cache só a casca da aplicação (HTML, CSS, JavaScript e ícones). Dados da API não ficam em cache.
+2. Sem conexão, a aplicação abre e mostra uma tela de "sem conexão".
 
 ## RF05 – Lista de interesse
 
@@ -33,7 +35,6 @@ Rota: `/interesses`.
 
 1. O estudante adiciona e remove anúncios da sua lista de interesse.
 2. A lista indica quando um anúncio mudou de estado desde que o estudante o adicionou (por exemplo, de ativo para reservado) ou foi removido.
-3. Quando outro estudante adiciona um anúncio à lista de interesse, o anunciante recebe uma Push Notification enviada pela API.
 
 ## RF06 – Administração
 
@@ -47,4 +48,16 @@ Rotas: `/admin/login`, `/admin`, `/admin/anuncios`, `/admin/anuncios/:id`.
 4. A listagem tem filtros por modalidade, categoria e estado, busca por título e ordenação por mais recentes. Filtros, ordenação e página ficam na query string. Exemplo: `/admin/anuncios?modalidade=venda&estado=ativo&busca=notebook&pagina=2`.
 5. `/admin/anuncios/:id` mostra o anúncio completo (galeria de fotos, dados e anunciante) e o botão "Remover".
 6. Remover, na listagem ou no detalhe, abre uma confirmação com o campo de motivo, obrigatório. Depois de confirmada, o anúncio sai da listagem, e quem estava no detalhe volta para `/admin/anuncios`.
-7. O anunciante recebe uma Push Notification, enviada pela API, avisando que o anúncio foi removido e com o motivo da remoção.
+
+## RF07 – Mais desejados
+
+Rota: `/admin/mais-desejados`.
+
+**Redux:** não usa. O ranking fica no estado local da página.
+
+1. Nova seção do painel de administração, acessível por um item "Mais desejados" no menu do painel.
+2. A seção lista só anúncios ativos, ordenados pela quantidade de estudantes que os adicionaram à lista de interesse nos últimos 30 dias, do maior para o menor, com paginação tradicional.
+3. Cada linha mostra a posição no ranking, a foto de capa, o título, o anunciante, a modalidade, o estado e a quantidade de interessados, com link para `/admin/anuncios/:id`.
+4. Filtros por modalidade e categoria. Filtros e página ficam na query string. Exemplo: `/admin/mais-desejados?modalidade=doacao&pagina=2`.
+5. A seção é um microfrontend separado, integrado com Module Federation: a aplicação principal o carrega na rota `/admin/mais-desejados`. O restante do painel (RF06) continua na aplicação principal.
+6. O microfrontend consulta um endpoint público da API, sem token, e não depende da sessão da aplicação principal. Quem protege a rota é a aplicação principal: sem sessão de administrador, `/admin/mais-desejados` redireciona para `/admin/login`, como as demais rotas `/admin`.

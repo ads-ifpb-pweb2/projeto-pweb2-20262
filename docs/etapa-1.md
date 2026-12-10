@@ -53,7 +53,7 @@ Rotas: `/anuncios/novo`, `/anuncios/:id`, `/anuncios/:id/editar`.
 3. Upload de 1 a 10 fotos, com pré-visualização, remoção e escolha da foto de capa.
 4. Estados: ativo, pausado, reservado e vendido. Em doações, o estado final se chama "concluído". Apenas o anunciante altera o estado e edita o anúncio.
 5. A publicação é imediata, sem moderação prévia.
-6. Página de detalhe com galeria de fotos, dados do anúncio, link para o perfil do anunciante e botões "Tenho interesse" e "Negociar" (Por hora estará desabilitado e será utilizado na Etapa 3).
+6. Página de detalhe com galeria de fotos, dados do anúncio, link para o perfil do anunciante, onde está o contato para negociar, e botão "Tenho interesse" (por ora desabilitado; passa a funcionar na etapa 2, com o RF05).
 
 ## RF04 – Busca e listagem
 
