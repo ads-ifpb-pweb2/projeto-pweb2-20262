@@ -69,7 +69,7 @@ A stack e os requisitos técnicos obrigatórios estão no arquivo de cada etapa,
 
 Vale para as duas etapas:
 
-- **Backend:** API REST fornecida pelo professor desde a primeira etapa. Cada equipe roda a API na própria máquina e pode alterar o script SQL de carga, por exemplo para cadastrar categorias. O script e a documentação da API serão disponibilizados junto com o backend. As decisões do backend estão em [backend.md](backend.md).
+- **Backend:** API REST fornecida pelo professor desde a primeira etapa. Cada equipe roda a API na própria máquina e pode alterar o script SQL de carga, por exemplo para cadastrar categorias. O script está em `backend/db/migration`, e a documentação da API (Swagger) abre em http://localhost:8080/swagger-ui.html com a API no ar. As decisões do backend estão em [backend.md](backend.md).
 
 ## Etapas
 
@@ -81,8 +81,6 @@ O projeto tem 2 etapas. Cada uma introduz temas da disciplina e entrega um bloco
 | [2](etapa-2.md) | Service Workers (cache) e microfrontends com Module Federation | RF05 a RF07 | 28/01/2027 |
 
 A etapa 2 acumula a etapa 1: os requisitos já entregues devem continuar funcionando.
-
-- [ ] Disponibilizar o backend, o script SQL de carga e a documentação da API.
 
 ## Entrega e avaliação
 

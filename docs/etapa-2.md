@@ -8,6 +8,16 @@ Visão geral, perfis, rotas e regras gerais do projeto: [requisitos.md](requisit
 
 Esta é a última etapa do projeto. Os requisitos da etapa 1 continuam valendo e devem seguir funcionando.
 
+## Mudanças na etapa 1
+
+Alguns pontos da [etapa 1](etapa-1.md) mudaram depois da entrega. Ajustem a aplicação:
+
+- **Telefone/WhatsApp obrigatório** no cadastro e na edição do perfil (RF01 e RF02). Sem ele, a API responde 400. É por esse contato que os estudantes negociam.
+- **O botão "Negociar" sai** do detalhe do anúncio (RF03), porque o projeto não tem mais chat.
+- **O botão "Tenho interesse" passa a funcionar** (RF05). A API não aceita interesse no próprio anúncio.
+
+Antes de trazer o backend da etapa 2 para o repositório da equipe, sigam o passo a passo de [banco-de-dados.md](banco-de-dados.md#atualizar-o-backend-para-a-etapa-2).
+
 ## O que entregar
 
 - RF05 Lista de interesse e RF06 Administração.
@@ -20,9 +30,10 @@ Esta é a última etapa do projeto. Os requisitos da etapa 1 continuam valendo e
 
 Tudo o que a [etapa 1](etapa-1.md) exige continua valendo. Esta etapa acrescenta:
 
-- **Service worker:** cache da casca da aplicação, conforme a seção abaixo.
-- **Module Federation:** a seção Mais desejados (RF07) é um microfrontend separado, carregado pela aplicação principal.
-- **Testes automatizados:** no mínimo 10 testes unitários e 5 testes end-to-end (e2e), somando a aplicação principal e o microfrontend.
+- **Service worker:** cache da casca da aplicação, conforme a seção abaixo. Escrito pela equipe, sem Workbox nem plugins que geram o service worker.
+- **Module Federation:** a seção Mais desejados (RF07) é um microfrontend separado, carregado pela aplicação principal. Ele é um projeto próprio, numa pasta do mesmo repositório, e roda em outra porta.
+- **Testes automatizados:** no mínimo 10 testes unitários e 5 testes end-to-end (e2e), somando a aplicação principal e o microfrontend, com pelo menos 1 unitário e 1 e2e do microfrontend. Os unitários usam Vitest com Testing Library; os e2e usam Playwright e rodam com a API real.
+- **Apresentação:** com a versão de produção (build e preview) da aplicação principal e do microfrontend, para mostrar o uso sem conexão.
 
 ## Service worker
 
@@ -63,3 +74,4 @@ Rota: `/admin/mais-desejados`.
 4. Filtros por modalidade e categoria. Filtros e página ficam na query string. Exemplo: `/admin/mais-desejados?modalidade=doacao&pagina=2`.
 5. A seção é um microfrontend separado, integrado com Module Federation: a aplicação principal o carrega na rota `/admin/mais-desejados`. O restante do painel (RF06) continua na aplicação principal.
 6. O microfrontend consulta um endpoint público da API, sem token, e não depende da sessão da aplicação principal. Quem protege a rota é a aplicação principal: sem sessão de administrador, `/admin/mais-desejados` redireciona para `/admin/login`, como as demais rotas `/admin`.
+7. Se o microfrontend estiver fora do ar, a rota mostra uma mensagem de erro e o restante do painel continua funcionando.
