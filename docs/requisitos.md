@@ -75,18 +75,18 @@ Vale para as duas etapas:
 
 O projeto tem 2 etapas. Cada uma introduz temas da disciplina e entrega um bloco de requisitos funcionais que usa esses temas. O detalhe de cada etapa está no seu arquivo.
 
-| Etapa | Temas | Requisitos funcionais |
-| --- | --- | --- |
-| [1](etapa-1.md) | React básico com hooks, React Router e Redux com thunks | RF01 a RF04 |
-| [2](etapa-2.md) | Service Workers (cache) e microfrontends com Module Federation | RF05 a RF07 |
+| Etapa | Temas | Requisitos funcionais | Entrega |
+| --- | --- | --- | --- |
+| [1](etapa-1.md) | React básico com hooks, React Router e Redux com thunks | RF01 a RF04 | 03/12/2026 |
+| [2](etapa-2.md) | Service Workers (cache) e microfrontends com Module Federation | RF05 a RF07 | 28/01/2027 |
 
 A etapa 2 acumula a etapa 1: os requisitos já entregues devem continuar funcionando.
 
-- [ ] Definir as datas de entrega de cada etapa.
 - [ ] Disponibilizar o backend, o script SQL de carga e a documentação da API.
 
 ## Entrega e avaliação
 
+- A equipe entrega o link do repositório e apresenta o projeto na data da etapa. Não há entrega depois do prazo.
 - Ao fim de cada etapa, a equipe apresenta em sala a aplicação e o Storybook funcionando com os requisitos da etapa.
 - A nota da etapa é única para o grupo.
 - As duas etapas têm o mesmo peso: cada uma vale 50% da nota final.

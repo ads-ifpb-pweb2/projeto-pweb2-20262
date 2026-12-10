@@ -4,6 +4,8 @@ Visão geral, perfis, rotas e regras gerais do projeto: [requisitos.md](requisit
 
 **Temas:** Service Workers (cache) e microfrontends com Module Federation.
 
+**Entrega:** link do repositório e apresentação em sala no dia 28/01/2027. Não há entrega depois do prazo.
+
 Esta é a última etapa do projeto. Os requisitos da etapa 1 continuam valendo e devem seguir funcionando.
 
 ## O que entregar
