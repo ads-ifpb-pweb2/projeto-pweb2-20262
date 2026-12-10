@@ -25,7 +25,7 @@ Rotas: `/login`, `/cadastro`.
 
 **Redux:** estado `auth` com o usuário logado, o token e o status das requisições (carregando e erro); thunks de cadastro, login, logout e restauração da sessão ao recarregar a página. A lista de cursos e os valores digitados nos formulários ficam fora do Redux: a página de cadastro busca os cursos e guarda tudo em estado local.
 
-1. Cadastro com nome, e-mail, senha, curso e telefone/WhatsApp para contato (opcional).
+1. Cadastro com nome, e-mail, senha, curso e telefone/WhatsApp para contato, todos obrigatórios.
 2. O formulário rejeita e-mails fora do domínio `@academico.ifpb.edu.br`, com mensagem de erro clara (a API também valida).
 3. O curso é escolhido em uma lista com os cursos do campus, fornecida pela API.
 4. Login, logout e manutenção da sessão (token) entre recarregamentos da página.
@@ -38,7 +38,7 @@ Rotas: `/perfil`, `/perfil/editar`, `/usuarios/:id`.
 **Redux:** o perfil exibido fica fora do Redux; cada página busca os seus dados e guarda em estado local. Ao salvar os próprios dados ou a foto, o usuário logado em `auth` é atualizado.
 
 1. O perfil exibe foto, nome, curso, contato e os anúncios do usuário. Os demais estudantes veem apenas os anúncios ativos; pausados, reservados, vendidos e concluídos ficam visíveis só para o dono.
-2. O usuário edita os próprios dados e envia ou troca a foto de perfil.
+2. O usuário edita os próprios dados (nome, curso e telefone/WhatsApp, todos obrigatórios) e envia ou troca a foto de perfil.
 3. Qualquer estudante pode ver o perfil de outro estudante a partir de um anúncio.
 4. Em `/perfil`, um anúncio removido pelo administrador continua visível só para o dono, marcado como "Removido pelo administrador" e com o motivo da remoção. Este item é entregue na etapa 2, junto com o RF06.
 

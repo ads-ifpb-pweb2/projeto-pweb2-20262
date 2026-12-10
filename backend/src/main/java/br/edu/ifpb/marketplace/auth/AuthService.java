@@ -8,7 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.ifpb.marketplace.comum.ErroApi;
 import br.edu.ifpb.marketplace.usuario.Papel;
-import br.edu.ifpb.marketplace.usuario.Telefone;
 import br.edu.ifpb.marketplace.usuario.UsuarioRegistro;
 import br.edu.ifpb.marketplace.usuario.UsuarioRepositorio;
 import br.edu.ifpb.marketplace.usuario.UsuarioService;
@@ -37,7 +36,7 @@ public class AuthService {
         }
         usuarioService.validarCurso(dados.cursoId());
         long id = usuarios.inserir(dados.nome().trim(), email, senhas.encode(dados.senha()), dados.cursoId(),
-                Telefone.normalizar(dados.telefone()));
+                dados.telefone().trim());
         return sessao(id, Papel.estudante);
     }
 

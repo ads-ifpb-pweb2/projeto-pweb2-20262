@@ -47,6 +47,13 @@ class AnuncioTest extends IntegracaoBase {
     }
 
     @Test
+    void aMigracaoV3TiraOChatDoLocalDeEntrega() {
+        Resposta r = api.get("/anuncios/11", login(ESTUDANTE));
+
+        assertThat(r.<String>json("$.localEntrega")).isEqualTo("Combinar pelo WhatsApp");
+    }
+
+    @Test
     void detalheComFotosEAnunciante() throws Exception {
         Resposta r = api.get("/anuncios/7", dono);
 

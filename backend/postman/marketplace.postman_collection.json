@@ -1279,7 +1279,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nome\": \"Fulano\",\n  \"email\": \"fulano@gmail.com\",\n  \"senha\": \"123\",\n  \"cursoId\": 1\n}",
+              "raw": "{\n  \"nome\": \"Fulano\",\n  \"email\": \"fulano@gmail.com\",\n  \"senha\": \"123\",\n  \"cursoId\": 1,\n  \"telefone\": \"(83) 99999-1234\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

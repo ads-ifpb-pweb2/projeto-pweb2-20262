@@ -89,7 +89,8 @@ public abstract class IntegracaoBase {
     /** Cadastra um estudante novo, sem anúncios, e devolve o token. */
     protected String outroEstudante() {
         return api.postJson("/auth/cadastro", null, """
-                {"nome": "Outro Estudante", "email": "outro.%d@academico.ifpb.edu.br", "senha": "%s", "cursoId": 2}"""
+                {"nome": "Outro Estudante", "email": "outro.%d@academico.ifpb.edu.br", "senha": "%s",
+                 "cursoId": 2, "telefone": "(83) 97777-0000"}"""
                 .formatted(CADASTROS.incrementAndGet(), SENHA_CARGA)).json("$.token");
     }
 

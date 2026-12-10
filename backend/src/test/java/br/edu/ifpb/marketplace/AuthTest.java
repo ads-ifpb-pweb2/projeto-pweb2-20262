@@ -18,7 +18,8 @@ class AuthTest extends IntegracaoBase {
     @Test
     void rejeitaEmailForaDoDominioESenhaCurta() {
         Resposta r = api.postJson("/auth/cadastro", null, """
-                {"nome": "Zé", "email": "ze@gmail.com", "senha": "123", "cursoId": 1}""");
+                {"nome": "Zé", "email": "ze@gmail.com", "senha": "123", "cursoId": 1,
+                 "telefone": "(83) 97777-0000"}""");
 
         assertThat(r.status()).isEqualTo(400);
         assertThat(r.<Map<String, String>>json("$.campos")).containsOnlyKeys("email", "senha");
@@ -28,22 +29,37 @@ class AuthTest extends IntegracaoBase {
     @Test
     void rejeitaCursoInexistente() {
         Resposta r = api.postJson("/auth/cadastro", null, """
-                {"nome": "Zé", "email": "ze@academico.ifpb.edu.br", "senha": "123456", "cursoId": 99}""");
+                {"nome": "Zé", "email": "ze@academico.ifpb.edu.br", "senha": "123456", "cursoId": 99,
+                 "telefone": "(83) 97777-0000"}""");
 
         assertThat(r.status()).isEqualTo(400);
         assertThat(r.<String>json("$.campos.cursoId")).isEqualTo("Curso não encontrado.");
     }
 
     @Test
+    void rejeitaCadastroSemTelefone() {
+        Resposta ausente = api.postJson("/auth/cadastro", null, """
+                {"nome": "Zé", "email": "ze@academico.ifpb.edu.br", "senha": "123456", "cursoId": 1}""");
+        Resposta vazio = api.postJson("/auth/cadastro", null, """
+                {"nome": "Zé", "email": "ze@academico.ifpb.edu.br", "senha": "123456", "cursoId": 1,
+                 "telefone": ""}""");
+
+        assertThat(ausente.status()).isEqualTo(400);
+        assertThat(ausente.<String>json("$.campos.telefone")).isEqualTo("Obrigatório.");
+        assertThat(vazio.status()).isEqualTo(400);
+        assertThat(vazio.<String>json("$.campos.telefone")).isEqualTo("Obrigatório.");
+    }
+
+    @Test
     void cadastraNormalizandoEmailETelefoneEJaDevolveASessao() {
         Resposta r = api.postJson("/auth/cadastro", null, """
                 {"nome": " Zé Teste ", "email": "Ze.Teste@ACADEMICO.ifpb.edu.br", "senha": "123456",
-                 "cursoId": 3, "telefone": ""}""");
+                 "cursoId": 3, "telefone": " (83) 97777-0000 "}""");
 
         assertThat(r.status()).isEqualTo(201);
         assertThat(r.<String>json("$.usuario.nome")).isEqualTo("Zé Teste");
         assertThat(r.<String>json("$.usuario.email")).isEqualTo("ze.teste@academico.ifpb.edu.br");
-        assertThat(r.<Object>json("$.usuario.telefone")).isNull();
+        assertThat(r.<String>json("$.usuario.telefone")).isEqualTo("(83) 97777-0000");
         assertThat(r.<String>json("$.usuario.papel")).isEqualTo("estudante");
         assertThat(r.<String>json("$.expiraEm")).isNotBlank();
 
@@ -54,7 +70,8 @@ class AuthTest extends IntegracaoBase {
     @Test
     void recusaEmailRepetidoSemDiferenciarMaiusculas() {
         String corpo = """
-                {"nome": "Repetido", "email": "%s", "senha": "123456", "cursoId": 1}""";
+                {"nome": "Repetido", "email": "%s", "senha": "123456", "cursoId": 1,
+                 "telefone": "(83) 97777-0000"}""";
         assertThat(api.postJson("/auth/cadastro", null, corpo.formatted("repetido@academico.ifpb.edu.br")).status())
                 .isEqualTo(201);
 

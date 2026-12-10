@@ -13,7 +13,6 @@ public record AtualizarUsuarioRequest(
         @NotNull(message = "Obrigatório.")
         @Schema(example = "1") Long cursoId,
 
-        @Pattern(regexp = Telefone.REGEX, message = Telefone.MENSAGEM)
-        @Schema(description = "Opcional. Vazio ou nulo remove o telefone.", example = "(83) 99999-0001", nullable = true)
-        String telefone) {
+        @NotBlank(message = "Obrigatório.") @Pattern(regexp = Telefone.REGEX, message = Telefone.MENSAGEM)
+        @Schema(description = "Telefone/WhatsApp para contato", example = "(83) 99999-0001") String telefone) {
 }

@@ -40,7 +40,7 @@ public class UsuarioService {
     @Transactional
     public UsuarioLogado atualizar(long id, AtualizarUsuarioRequest dados) {
         validarCurso(dados.cursoId());
-        usuarios.atualizar(id, dados.nome().trim(), dados.cursoId(), Telefone.normalizar(dados.telefone()));
+        usuarios.atualizar(id, dados.nome().trim(), dados.cursoId(), dados.telefone().trim());
         return logado(id);
     }
 

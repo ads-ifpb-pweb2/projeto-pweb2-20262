@@ -50,10 +50,10 @@ npx newman run backend/postman/marketplace.postman_collection.json --working-dir
 
 ### Banco de dados e carga
 
-O banco é criado e atualizado pelo [Flyway](https://documentation.red-gate.com/flyway) com as migrações de `backend/db/migration`: `V1__schema.sql` (tabelas) e `V2__carga.sql` (cursos, categorias e dados de exemplo). Ao subir, a API aplica as migrações que faltam.
+O banco é criado e atualizado pelo [Flyway](https://documentation.red-gate.com/flyway) com as migrações de `backend/db/migration`: `V1__schema.sql` (tabelas), `V2__carga.sql` (cursos, categorias e dados de exemplo) e `V3__corrige_local_de_entrega.sql` (ajuste num anúncio de exemplo). Ao subir, a API aplica as migrações que faltam.
 
 - **Antes da primeira inicialização** (o primeiro `docker compose up`), edite o `V2__carga.sql`: troque a categoria de exemplo pelas da equipe e adapte ou apague os dados de exemplo.
-- **Depois**, não edite mais as migrações existentes. Cada mudança vira uma migração nova, com uma subversão da última migração do backend (`V2_1__categorias.sql`, por exemplo). Os números inteiros ficam reservados para o backend.
+- **Depois**, não edite mais as migrações existentes. Cada mudança vira uma migração nova, com uma subversão da última migração do backend (`V3_1__categorias.sql`, por exemplo). Os números inteiros ficam reservados para o backend.
 - **Na etapa 2**, o backend traz migrações novas e basta `docker compose up --build`: o banco é atualizado sem perder os dados.
 
 Para recriar o banco do zero com as migrações (apaga também as fotos enviadas):

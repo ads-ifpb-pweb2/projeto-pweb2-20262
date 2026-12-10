@@ -68,10 +68,19 @@ class UsuarioTest extends IntegracaoBase {
     @Test
     void editarComCursoInvalidoDevolve400() {
         Resposta r = api.putJson("/usuarios/eu", outroEstudante(), """
-                {"nome": "Outro", "cursoId": 50}""");
+                {"nome": "Outro", "cursoId": 50, "telefone": "(83) 98888-0000"}""");
 
         assertThat(r.status()).isEqualTo(400);
         assertThat(r.<String>json("$.campos.cursoId")).isEqualTo("Curso não encontrado.");
+    }
+
+    @Test
+    void editarSemTelefoneDevolve400() {
+        Resposta r = api.putJson("/usuarios/eu", outroEstudante(), """
+                {"nome": "Outro", "cursoId": 1, "telefone": ""}""");
+
+        assertThat(r.status()).isEqualTo(400);
+        assertThat(r.<String>json("$.campos.telefone")).isEqualTo("Obrigatório.");
     }
 
     @Test
