@@ -36,7 +36,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/eu")
-    @Operation(summary = "Usuário logado", description = "Para restaurar a sessão ao recarregar a página.")
+    @Operation(summary = "Usuário logado", description = "Para restaurar a sessão ao recarregar a página. Aceita também o token de administrador.")
     @ApiResponse(responseCode = "401", description = "Token ausente, inválido ou expirado")
     public UsuarioLogado eu() {
         return service.logado(Sessao.usuarioId());
@@ -64,7 +64,8 @@ public class UsuarioController {
 
     @GetMapping("/{id}/anuncios")
     @Operation(summary = "Anúncios de um estudante, mais recentes primeiro",
-            description = "O próprio estudante vê todos os seus anúncios; os demais veem só os ativos.")
+            description = "O próprio estudante vê todos os seus anúncios, inclusive os removidos pelo "
+                    + "administrador, com o motivo; os demais veem só os ativos.")
     @ApiResponse(responseCode = "404", description = "Estudante não encontrado")
     public Pagina<AnuncioResumo> anuncios(
             @PathVariable long id,

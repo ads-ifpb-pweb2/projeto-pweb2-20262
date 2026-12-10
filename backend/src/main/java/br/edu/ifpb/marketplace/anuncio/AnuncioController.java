@@ -55,10 +55,11 @@ public class AnuncioController {
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Detalhe do anúncio, em qualquer estado")
+    @Operation(summary = "Detalhe do anúncio, em qualquer estado",
+            description = "Um anúncio removido pelo administrador só aparece para o dono.")
     @ApiResponse(responseCode = "404", description = "Anúncio não encontrado")
     public AnuncioDetalhe detalhe(@PathVariable long id) {
-        return service.detalhe(id);
+        return service.detalhe(id, Sessao.usuarioId());
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -77,7 +78,7 @@ public class AnuncioController {
             description = "Envia todos os campos de novo. `fotosMantidas` lista as fotos atuais que continuam; "
                     + "`fotos` traz as novas.")
     @ApiResponse(responseCode = "400", description = "Dados inválidos")
-    @ApiResponse(responseCode = "403", description = "Não é o anunciante")
+    @ApiResponse(responseCode = "403", description = "Não é o anunciante, ou o anúncio foi removido pelo administrador")
     @ApiResponse(responseCode = "404", description = "Anúncio não encontrado")
     public AnuncioDetalhe editar(@PathVariable long id, @Valid @ModelAttribute EdicaoAnuncioForm form) {
         return service.editar(Sessao.usuarioId(), id, form);
@@ -86,7 +87,7 @@ public class AnuncioController {
     @PatchMapping("/{id}/estado")
     @Operation(summary = "Altera o estado do anúncio (só o anunciante)")
     @ApiResponse(responseCode = "400", description = "Estado inválido para a modalidade")
-    @ApiResponse(responseCode = "403", description = "Não é o anunciante")
+    @ApiResponse(responseCode = "403", description = "Não é o anunciante, ou o anúncio foi removido pelo administrador")
     @ApiResponse(responseCode = "404", description = "Anúncio não encontrado")
     public AnuncioDetalhe alterarEstado(@PathVariable long id, @Valid @RequestBody AlterarEstadoRequest dados) {
         return service.alterarEstado(Sessao.usuarioId(), id, dados.estado());

@@ -40,10 +40,10 @@ public class AuthService {
         return sessao(id, Papel.estudante);
     }
 
-    /** Login de estudante. O administrador terá login próprio (etapa 2). */
-    public SessaoResposta login(LoginRequest dados) {
+    /** Cada papel tem o seu login: um administrador não entra pelo de estudante, nem o contrário. */
+    public SessaoResposta login(LoginRequest dados, Papel papel) {
         UsuarioRegistro usuario = usuarios.porEmail(normalizar(dados.email()))
-                .filter(u -> u.papel() == Papel.estudante)
+                .filter(u -> u.papel() == papel)
                 .filter(u -> senhas.matches(dados.senha(), u.senhaHash()))
                 .orElseThrow(() -> ErroApi.naoAutenticado("E-mail ou senha incorretos."));
         return sessao(usuario.id(), usuario.papel());

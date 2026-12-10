@@ -20,12 +20,13 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("Marketplace IFPB Cajazeiras")
-                        .version("etapa 1")
+                        .version("etapa 2")
                         .description("""
                                 API do projeto de PWEB2 (2026.2).
 
                                 - Faça login em `POST /auth/login` (ou cadastre-se em `POST /auth/cadastro`), \
-                                copie o `token` e clique em **Authorize**.
+                                copie o `token` e clique em **Authorize**. Para os endpoints de administração, use o token de \
+                                `POST /auth/admin/login`.
                                 - Erros têm sempre o formato `{ "mensagem": "...", "campos": { "campo": "erro" } }`.
                                 - Listagens aceitam `pagina` (a partir de 1) e `tamanho` (5, 10, 25 ou 50; padrão 10) e \
                                 respondem `{ itens, pagina, tamanho, total, totalPaginas }`.

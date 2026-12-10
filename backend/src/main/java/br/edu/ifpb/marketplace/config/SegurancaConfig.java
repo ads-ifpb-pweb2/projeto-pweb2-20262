@@ -41,9 +41,12 @@ public class SegurancaConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/auth/cadastro", "/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/cursos", "/categorias", "/estados-conservacao").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/auth/cadastro", "/auth/login", "/auth/admin/login").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/cursos", "/categorias", "/estados-conservacao",
+                                "/anuncios/mais-desejados").permitAll()
                         .requestMatchers("/", "/error", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/usuarios/eu").hasAnyRole("estudante", "administrador")
+                        .requestMatchers("/admin/**").hasRole("administrador")
                         .anyRequest().hasRole("estudante"))
                 .oauth2ResourceServer(o -> o
                         .authenticationEntryPoint(naoAutenticado)

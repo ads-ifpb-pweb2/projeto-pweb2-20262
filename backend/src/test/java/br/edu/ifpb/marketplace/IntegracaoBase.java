@@ -29,6 +29,7 @@ import org.testcontainers.containers.wait.strategy.Wait;
 public abstract class IntegracaoBase {
 
     protected static final String SENHA_CARGA = "senha123";
+    protected static final String ADMINISTRADOR = "admin@ifpb.edu.br";
     protected static final String ESTUDANTE = "estudante@academico.ifpb.edu.br";
 
     private static final String CHAVE = "marketplace";
@@ -84,6 +85,12 @@ public abstract class IntegracaoBase {
     protected String login(String email) {
         return api.postJson("/auth/login", null, """
                 {"email": "%s", "senha": "%s"}""".formatted(email, SENHA_CARGA)).json("$.token");
+    }
+
+    /** Faz login com o administrador de exemplo e devolve o token. */
+    protected String administrador() {
+        return api.postJson("/auth/admin/login", null, """
+                {"email": "%s", "senha": "%s"}""".formatted(ADMINISTRADOR, SENHA_CARGA)).json("$.token");
     }
 
     /** Cadastra um estudante novo, sem anúncios, e devolve o token. */

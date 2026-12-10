@@ -36,7 +36,13 @@ Pré-requisito: [Docker](https://docs.docker.com/get-docker/) com o Docker Compo
 
 A carga traz um estudante, dono dos anúncios de exemplo usados para testar a busca: e-mail `estudante@academico.ifpb.edu.br` e senha `senha123`. Para ver o sistema como outro estudante, cadastre-se em `POST /auth/cadastro`.
 
-No Swagger, faça login em `POST /auth/login`, copie o `token` da resposta e clique em **Authorize**.
+### Administrador de exemplo
+
+Para o painel de administração, use o e-mail `admin@ifpb.edu.br` e a senha `senha123`, em `POST /auth/admin/login`.
+
+### Usar o token no Swagger
+
+Faça login em `POST /auth/login` (ou `POST /auth/admin/login`), copie o `token` da resposta e clique em **Authorize**.
 
 ### Postman
 
@@ -50,11 +56,11 @@ npx newman run backend/postman/marketplace.postman_collection.json --working-dir
 
 ### Banco de dados e carga
 
-O banco é criado e atualizado pelo [Flyway](https://documentation.red-gate.com/flyway) com as migrações de `backend/db/migration`: `V1__schema.sql` (tabelas), `V2__carga.sql` (cursos, categorias e dados de exemplo) e `V3__corrige_local_de_entrega.sql` (ajuste num anúncio de exemplo). Ao subir, a API aplica as migrações que faltam.
+O banco é criado e atualizado pelo [Flyway](https://documentation.red-gate.com/flyway) com as migrações de `backend/db/migration`: `V1__schema.sql` (tabelas), `V2__carga.sql` (cursos, categorias e dados de exemplo), `V3__corrige_local_de_entrega.sql` (ajuste num anúncio de exemplo) e `V4__etapa_2.sql` (interesses, remoção de anúncios e administrador de exemplo). Ao subir, a API aplica as migrações que faltam.
 
 - **Antes da primeira inicialização** (o primeiro `docker compose up`), edite o `V2__carga.sql`: troque a categoria de exemplo pelas da equipe e adapte ou apague os dados de exemplo.
-- **Depois**, não edite mais as migrações existentes. Cada mudança vira uma migração nova, com uma subversão da última migração do backend (`V3_1__categorias.sql`, por exemplo). Os números inteiros ficam reservados para o backend.
-- **Na etapa 2**, o backend traz migrações novas e basta `docker compose up --build`: o banco é atualizado sem perder os dados.
+- **Depois**, não edite mais as migrações existentes. Cada mudança vira uma migração nova, com uma subversão da última migração do backend (`V4_1__categorias.sql`, por exemplo). Os números inteiros ficam reservados para o backend.
+- **Ao passar da etapa 1 para a 2**, o banco é atualizado sem perder os dados. Antes, cada integrante precisa ter aplicado as migrações da própria equipe ([passo a passo](docs/banco-de-dados.md#atualizar-o-backend-para-a-etapa-2)).
 
 Para recriar o banco do zero com as migrações (apaga também as fotos enviadas):
 

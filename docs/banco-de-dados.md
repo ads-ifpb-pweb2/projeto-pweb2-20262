@@ -11,6 +11,7 @@ O banco é criado e atualizado pelo [Flyway](https://documentation.red-gate.com/
 | `V1__schema.sql` | Tabelas da etapa 1 |
 | `V2__carga.sql` | Cursos, a categoria de exemplo e os dados de exemplo (um estudante, anúncios e fotos) |
 | `V3__corrige_local_de_entrega.sql` | Ajuste no local de entrega de um anúncio de exemplo |
+| `V4__etapa_2.sql` | Etapa 2: tabela de interesses, remoção de anúncios e um administrador de exemplo |
 
 O Flyway registra as migrações aplicadas na tabela `flyway_schema_history`, junto com um checksum do conteúdo de cada arquivo. Uma migração aplicada nunca roda de novo e, a partir daí, **não pode ser editada, renomeada nem apagada**: se o arquivo mudar, a API não sobe (veja [Erros comuns](#erros-comuns)).
 
@@ -84,22 +85,22 @@ Com o banco já criado, não edite as migrações existentes. Cada mudança nos 
 
 ### Nome do arquivo
 
-`V<versão>__<descrição>.sql`, com **dois** sublinhados entre a versão e a descrição. A versão usa `_` no lugar do ponto: `V3_1` é a versão 3.1.
+`V<versão>__<descrição>.sql`, com **dois** sublinhados entre a versão e a descrição. A versão usa `_` no lugar do ponto: `V4_1` é a versão 4.1.
 
-**Os números inteiros (`V1`, `V2`, `V3`, `V4`…) ficam reservados para as migrações do backend fornecido pelo professor.** As migrações da equipe usam subversões da última migração do backend:
+**Os números inteiros (`V1`, `V2`, `V3`, `V4`, `V5`…) ficam reservados para as migrações do backend fornecido pelo professor.** As migrações da equipe usam subversões da última migração do backend:
 
 | Última migração do backend | Migrações da equipe |
 | --- | --- |
 | `V3__corrige_local_de_entrega.sql` (etapa 1) | `V3_1__...`, `V3_2__...`, `V3_3__...` |
-| `V4__...` (quando a etapa 2 chegar) | `V4_1__...`, `V4_2__...` |
+| `V4__etapa_2.sql` (etapa 2) | `V4_1__...`, `V4_2__...` |
 
-Se a equipe já criou migrações `V2_1`, `V2_2`… antes de receber a `V3`, mantenha-as como estão: elas continuam valendo, desde que cada integrante já as tenha aplicado. As próximas começam em `V3_1`.
+Se a equipe já criou migrações `V2_1`, `V3_1`… antes de receber a `V4`, mantenha-as como estão: elas continuam valendo, desde que cada integrante já as tenha aplicado **antes** de trazer a `V4`. As próximas começam em `V4_1`. Os exemplos abaixo supõem o backend da etapa 2.
 
 Assim, as migrações da equipe nunca têm o mesmo número de uma migração do backend, e uma migração nova sempre tem versão maior que as já aplicadas.
 
 ### Exemplos
 
-Acrescentar categorias (`V3_1__categorias.sql`):
+Acrescentar categorias (`V4_1__categorias.sql`):
 
 ```sql
 INSERT INTO categoria (nome, slug) VALUES
@@ -107,13 +108,13 @@ INSERT INTO categoria (nome, slug) VALUES
   ('Material de laboratório', 'material-de-laboratorio');
 ```
 
-Renomear uma categoria sem mudar o slug (`V3_2__renomeia_eletronicos.sql`):
+Renomear uma categoria sem mudar o slug (`V4_2__renomeia_eletronicos.sql`):
 
 ```sql
 UPDATE categoria SET nome = 'Eletrônicos e informática' WHERE slug = 'eletronicos';
 ```
 
-Apagar os dados de exemplo (`V3_3__remove_dados_de_exemplo.sql`). A ordem importa por causa das chaves estrangeiras; as fotos dos anúncios saem junto com eles:
+Apagar os dados de exemplo (`V4_3__remove_dados_de_exemplo.sql`). A ordem importa por causa das chaves estrangeiras; as fotos dos anúncios saem junto com eles:
 
 ```sql
 DELETE FROM anuncio WHERE usuario_id = (SELECT id FROM usuario WHERE email = 'estudante@academico.ifpb.edu.br');
@@ -126,7 +127,7 @@ Depois de criar o arquivo, reinicie a API:
 docker compose restart api
 ```
 
-No log, o Flyway mostra `Migrating schema "main" to version "3.1 - categorias"` e `Successfully applied 1 migration`.
+No log, o Flyway mostra `Migrating schema "main" to version "4.1 - categorias"` e `Successfully applied 1 migration`.
 
 Faça o commit da migração: os colegas recebem o arquivo no pull, e a API de cada um aplica a migração na próxima subida.
 
@@ -136,7 +137,10 @@ Enquanto a equipe ainda está ajustando a carga e os dados do banco não importa
 
 ## Atualizar o backend para a etapa 2
 
-A etapa 2 traz migrações novas do backend (`V4__...`, por exemplo) e não altera as anteriores. Depois de trazer a nova versão do backend para o repositório da equipe:
+A etapa 2 traz a migração `V4__etapa_2.sql` e não altera as anteriores.
+
+1. Antes de trazer a nova versão, cada integrante sobe a API uma vez, para aplicar as migrações da equipe que faltarem. Uma `V2_1` ou `V3_1` ainda não aplicada quando a `V4` chegar impede a API de subir.
+2. Depois, traga a nova versão do backend para o repositório da equipe e suba com:
 
 ```bash
 docker compose up --build
@@ -144,16 +148,25 @@ docker compose up --build
 
 A API aplica as migrações novas do backend e mantém os dados e as migrações da equipe. Depois disso, as próximas migrações da equipe passam a usar a nova subversão (`V4_1`, `V4_2`…).
 
+## Cadastrar outro administrador
+
+Administradores não se cadastram pelo sistema. A `V4__etapa_2.sql` traz o administrador de exemplo (`admin@ifpb.edu.br`, senha `senha123`); para outro, crie uma migração. O `senha_hash` abaixo também é o da senha `senha123`:
+
+```sql
+INSERT INTO usuario (nome, email, senha_hash, papel) VALUES
+  ('Maria Souza', 'maria@ifpb.edu.br', '$2y$10$gSKL.siB69Xlo8mvaO17QOXct0eEke9fMD7DTL5pmmOoGCBNtS8BW', 'administrador');
+```
+
 ## Erros comuns
 
 Quando uma migração tem problema, a API não sobe. A mensagem aparece no log (`docker compose logs api`), numa linha que começa com `Caused by:`.
 
 | Mensagem | Causa | Solução |
 | --- | --- | --- |
-| `Migration checksum mismatch for migration version 3.1` | Uma migração já aplicada foi editada. | Desfaça a edição (`git checkout -- backend/db/migration/<arquivo>`) e coloque a mudança numa migração nova. Ou recrie o banco com `down -v`. |
-| `Detected applied migration not resolved locally: 3.1.` | Uma migração já aplicada foi apagada ou renomeada. | Restaure o arquivo com o nome original. Ou recrie o banco com `down -v`. |
+| `Migration checksum mismatch for migration version 4.1` | Uma migração já aplicada foi editada. | Desfaça a edição (`git checkout -- backend/db/migration/<arquivo>`) e coloque a mudança numa migração nova. Ou recrie o banco com `down -v`. |
+| `Detected applied migration not resolved locally: 4.1.` | Uma migração já aplicada foi apagada ou renomeada. | Restaure o arquivo com o nome original. Ou recrie o banco com `down -v`. |
 | `Detected resolved migration not applied to database: 3.2.` | A migração nova tem versão menor que a última aplicada (por exemplo, `V3_2` criada depois que o `V4` da etapa 2 foi aplicado). | Renomeie para uma subversão da última migração (`V4_1__...`). |
-| `Found more than one migration with version 3.1` | Dois arquivos com a mesma versão, comum quando dois integrantes criam migrações ao mesmo tempo. | Renomeie um deles para a próxima versão livre (`V3_2__...`). Se um dos dois já foi aplicado em alguma máquina, renomeie o outro. |
+| `Found more than one migration with version 4.1` | Dois arquivos com a mesma versão, comum quando dois integrantes criam migrações ao mesmo tempo. | Renomeie um deles para a próxima versão livre (`V4_2__...`). Se um dos dois já foi aplicado em alguma máquina, renomeie o outro. |
 | `Found non-empty schema(s)` | O banco foi criado por uma versão do backend anterior ao Flyway. | `docker compose down -v` e `docker compose up --build`. |
 
 ### Erro de SQL numa migração
@@ -161,7 +174,7 @@ Quando uma migração tem problema, a API não sobe. A mensagem aparece no log (
 Se o SQL de uma migração falha (sintaxe errada, slug fora do formato, chave estrangeira inexistente), o Flyway desfaz tudo o que aquela migração fez e mostra o arquivo, a linha e o erro do SQLite:
 
 ```
-Migration of schema "main" to version "3.1 - categorias" failed! Changes successfully rolled back.
+Migration of schema "main" to version "4.1 - categorias" failed! Changes successfully rolled back.
 Line       : 1
 Message    : [SQLITE_CONSTRAINT_CHECK] A CHECK constraint failed (CHECK constraint failed: slug GLOB '[a-z0-9]*' AND slug NOT GLOB '*[^a-z0-9-]*')
 ```

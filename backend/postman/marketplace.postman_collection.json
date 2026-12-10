@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Marketplace IFPB Cajazeiras — etapa 1",
-    "description": "Requisições de exemplo para a API da etapa 1. Documentação completa: http://localhost:8080/swagger-ui.html\n\n**Como usar**\n\n1. Suba a API (`docker compose up --build`, na raiz do repositório).\n2. Rode a pasta **Autenticação** primeiro. O **Login** entra com o estudante de exemplo e guarda o token na variável `token`, usada nas requisições que exigem autenticação. O **Cadastro** cria outro estudante e guarda o token dele em `outroToken`, usado nos exemplos com outro estudante.\n3. **Anúncios → Criar anúncio de venda** guarda `anuncioId` e `fotoId`, usados no detalhe, na edição e na troca de estado.\n\n**Fotos:** os campos de arquivo apontam para `backend/db/fotos/`, com caminho relativo à raiz do repositório. No Postman, defina a raiz do repositório em *Settings → General → Working directory* ou escolha os arquivos de novo em cada requisição. No Newman, use `--working-dir` com a raiz.\n\nA coleção inteira roda em ordem pelo Collection Runner ou com:\n\n`npx newman run backend/postman/marketplace.postman_collection.json --working-dir .`",
+    "name": "Marketplace IFPB Cajazeiras — etapa 2",
+    "description": "Requisições de exemplo para a API da etapa 2. Documentação completa: http://localhost:8080/swagger-ui.html\n\n**Como usar**\n\n1. Suba a API (`docker compose up --build`, na raiz do repositório).\n2. Rode a pasta **Autenticação** primeiro. O **Login** entra com o estudante de exemplo e guarda o token na variável `token`, usada nas requisições que exigem autenticação. O **Cadastro** cria outro estudante e guarda o token dele em `outroToken`, usado nos exemplos com outro estudante. O **Login de administrador** guarda o token em `adminToken`, usado na pasta **Administração**.\n3. **Anúncios → Criar anúncio de venda** guarda `anuncioId` e `fotoId`, usados no detalhe, na edição, na troca de estado, na lista de interesse e na administração. **Administração → Remover anúncio** remove esse anúncio de vez; para repetir, crie outro.\n\n**Fotos:** os campos de arquivo apontam para `backend/db/fotos/`, com caminho relativo à raiz do repositório. No Postman, defina a raiz do repositório em *Settings → General → Working directory* ou escolha os arquivos de novo em cada requisição. No Newman, use `--working-dir` com a raiz.\n\nA coleção inteira roda em ordem pelo Collection Runner ou com:\n\n`npx newman run backend/postman/marketplace.postman_collection.json --working-dir .`",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -45,6 +45,10 @@
     },
     {
       "key": "doacaoId",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
       "value": ""
     }
   ],
@@ -148,7 +152,7 @@
     },
     {
       "name": "Autenticação",
-      "description": "Cadastro e login de estudantes. Públicos, sem token.",
+      "description": "Cadastro de estudantes e login de estudantes e administradores. Públicos, sem token.",
       "item": [
         {
           "name": "Cadastro",
@@ -255,6 +259,54 @@
                 }
               }
             }
+          }
+        },
+        {
+          "name": "Login de administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"adminToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/admin/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "admin",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@ifpb.edu.br\",\n  \"senha\": \"senha123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Guarda o token em `adminToken`, usado na pasta Administração."
           }
         }
       ]
@@ -1239,6 +1291,558 @@
       ]
     },
     {
+      "name": "Interesses",
+      "description": "Lista de interesse, com o token do estudante do Cadastro (`outroToken`).",
+      "item": [
+        {
+          "name": "Adicionar à lista",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"guarda o estado ao adicionar\", () => pm.expect(pm.response.json().estadoAoAdicionar).to.eql(\"ativo\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/interesses/{{anuncioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "interesses",
+                "{{anuncioId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{outroToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Adicionar a doação à lista",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/interesses/{{doacaoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "interesses",
+                "{{doacaoId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{outroToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lista de interesse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"2 anúncios\", () => pm.expect(pm.response.json()).to.have.length(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/interesses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "interesses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{outroToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Compare `estadoAoAdicionar` com `anuncio.estado` para saber se o anúncio mudou."
+          }
+        },
+        {
+          "name": "Tirar da lista",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/interesses/{{doacaoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "interesses",
+                "{{doacaoId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{outroToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mais desejados",
+      "description": "Ranking público, sem token, para o microfrontend.",
+      "item": [
+        {
+          "name": "Ranking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"tem itens\", () => pm.expect(pm.response.json().total).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/anuncios/mais-desejados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anuncios",
+                "mais-desejados"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Ranking de vendas de eletrônicos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/anuncios/mais-desejados?modalidade=venda&categoria=eletronicos&pagina=1&tamanho=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anuncios",
+                "mais-desejados"
+              ],
+              "query": [
+                {
+                  "key": "modalidade",
+                  "value": "venda"
+                },
+                {
+                  "key": "categoria",
+                  "value": "eletronicos"
+                },
+                {
+                  "key": "pagina",
+                  "value": "1"
+                },
+                {
+                  "key": "tamanho",
+                  "value": "5"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administração",
+      "description": "Moderação, com o token do Login de administrador (`adminToken`).",
+      "item": [
+        {
+          "name": "Usuário logado (administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"é administrador\", () => pm.expect(pm.response.json().papel).to.eql(\"administrador\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/eu",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "eu"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Para restaurar a sessão do administrador ao recarregar a página."
+          }
+        },
+        {
+          "name": "Todos os anúncios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/anuncios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "anuncios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Vendas ativas com \"notebook\" no título",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/anuncios?modalidade=venda&estado=ativo&busca=notebook&pagina=1&tamanho=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "anuncios"
+              ],
+              "query": [
+                {
+                  "key": "modalidade",
+                  "value": "venda"
+                },
+                {
+                  "key": "estado",
+                  "value": "ativo"
+                },
+                {
+                  "key": "busca",
+                  "value": "notebook"
+                },
+                {
+                  "key": "pagina",
+                  "value": "1"
+                },
+                {
+                  "key": "tamanho",
+                  "value": "10"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detalhe do anúncio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/anuncios/{{anuncioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "anuncios",
+                "{{anuncioId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remover anúncio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/anuncios/{{anuncioId}}/remocao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "anuncios",
+                "{{anuncioId}}",
+                "remocao"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"Item proibido pelas regras do campus.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "O dono vê o motivo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"removido, com motivo\", () => { pm.expect(pm.response.json().removido).to.be.true; pm.expect(pm.response.json().motivoRemocao).to.not.be.empty; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/anuncios/{{anuncioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anuncios",
+                "{{anuncioId}}"
+              ]
+            },
+            "description": "O mesmo anúncio aparece em `/usuarios/{id}/anuncios` para o dono."
+          }
+        },
+        {
+          "name": "Para os outros, o anúncio não existe mais (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/anuncios/{{anuncioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anuncios",
+                "{{anuncioId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{outroToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "Exemplos de erro",
       "description": "Respostas de erro no formato { mensagem, campos }.",
       "item": [
@@ -1657,6 +2261,116 @@
                 "anuncios",
                 "999999"
               ]
+            }
+          }
+        },
+        {
+          "name": "Interesse no próprio anúncio (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/interesses/{{doacaoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "interesses",
+                "{{doacaoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Estudante na administração (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/anuncios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "anuncios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remoção sem motivo (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/anuncios/{{doacaoId}}/remocao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "anuncios",
+                "{{doacaoId}}",
+                "remocao"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         }
